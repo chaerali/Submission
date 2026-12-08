@@ -60,3 +60,11 @@ The retrieved images were qualitatively considered similar to the supplied image
 The report identifies posture, hairline, and hairstyle as influential factors that can outweigh the intended facial features during retrieval. Consequently, similarity can depend on non-facial or pose-related characteristics even when the encoded model recognizes gender patterns.
 
 The supplied source material reports no larger, independently validated final accuracy beyond the approximately 75% evaluation result and does not document complete quantitative conclusions for every classifier. This README therefore does not add benchmark figures that are not stated in the report.
+
+## Running Locally
+
+1. Install dependencies: `python -m pip install -r requirements.txt`
+2. Verify the exported model archives: `python verify_models.py`
+3. Load an archive with: `python inference.py "Age Model-20231214T191025Z-001.zip"`
+
+The ZIP files contain TensorFlow SavedModels but not the original labeled image data or training notebook. `model_labels.json` is an explicit placeholder and must receive the correct output class names before end-to-end image classification can be implemented. The original report is included as `Deep_learning_for_computer_vision.pdf`.
